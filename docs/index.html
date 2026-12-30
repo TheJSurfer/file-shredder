@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File Shredder — Shred files securely</title>
+<meta name="description" content="File Shredder by Nahiyan Islam Joy (J and J Group): shred files and folders securely without installing shredder apps.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d;
+    --text:#e6edf3; --muted:#9da7b3; --cyan:#39c5cf; --cyan-bright:#56d4dd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+  header{text-align:center;margin-bottom:36px}
+  h1{font-size:2.6rem;margin:0 0 8px}
+  h1 .accent{color:var(--cyan-bright)}
+  .tagline{color:var(--muted);font-size:1.15rem;margin:0 0 6px}
+  .author{color:var(--muted);margin:0}
+  .author strong{color:var(--text)}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin:20px 0}
+  h2{margin-top:0;font-size:1.4rem}
+  .cmd{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .cmd code{flex:1;min-width:260px;background:#010409;border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;color:var(--cyan-bright);overflow-x:auto;white-space:nowrap}
+  button{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:0 20px;font-size:1rem;font-weight:600;cursor:pointer}
+  button:hover{background:#388bfd}
+  ol,ul{padding-left:22px}
+  li{margin:6px 0}
+  code.inline{background:#010409;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:.92em}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 24px;list-style:none;padding:0}
+  .features li::before{content:"✓ ";color:var(--cyan-bright);font-weight:700}
+  .warn{border-left:4px solid #f85149}
+  a{color:#58a6ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .repo-btn{display:inline-block;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 18px;color:var(--text);font-weight:600;margin-top:8px}
+  .repo-btn:hover{border-color:var(--cyan);text-decoration:none}
+  footer{text-align:center;color:var(--muted);margin-top:36px;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>File <span class="accent">Shredder</span></h1>
+    <p class="tagline">Shred files securely — without installing shredder apps!</p>
+    <p class="author">J and J Group · by <strong>Nahiyan Islam Joy</strong></p>
+  </header>
+
+  <section>
+    <h2>Introduction</h2>
+    <p>File Shredder is a simple Windows PowerShell tool that permanently destroys files and folders so they cannot be recovered. Pick a file or a whole folder, confirm, and the tool runs its 32-pass shredding routine on every file before deleting it. No installation, no extra apps — just one command.</p>
+    <ul class="features">
+      <li>Completely free and easy to use</li>
+      <li>No installation required</li>
+      <li>Shreds single files or whole folders</li>
+      <li>32-pass shredding routine</li>
+      <li>Confirmation step before anything is destroyed</li>
+      <li>Interactive and beginner-friendly</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Quick Start (PowerShell)</h2>
+    <p>Open <strong>PowerShell</strong> and run this one command:</p>
+    <div class="cmd">
+      <code id="irm-cmd">irm https://raw.githubusercontent.com/TheJSurfer/file-shredder/main/install.ps1 | iex</code>
+      <button onclick="copyCmd(this)">Copy</button>
+    </div>
+    <p>This downloads <code class="inline">file-shredder.ps1</code> to <code class="inline">%LOCALAPPDATA%\file-shredder</code> and starts it right away. Run the command again any time to get the latest version.</p>
+  </section>
+
+  <section>
+    <h2>How to Use</h2>
+    <ol>
+      <li>Run the Quick Start command above.</li>
+      <li>Type <code class="inline">file</code> to shred one file, or <code class="inline">folder</code> to shred a whole folder.</li>
+      <li>Enter the <strong>full path</strong> of the file or folder.</li>
+      <li>Type <code class="inline">ok</code> to confirm.</li>
+    </ol>
+    <p>That’s it! The tool shreds the target and shows “Mission Complete” when it is done.</p>
+    <p><strong>Example</strong></p>
+    <p>
+      Type 'file' or 'folder': <code class="inline">file</code><br>
+      Enter full path: <code class="inline">C:\Users\Saiful\Desktop\secret.docx</code><br>
+      Type 'ok' to proceed: <code class="inline">ok</code>
+    </p>
+  </section>
+
+  <section class="warn">
+    <h2>⚠️ Warning</h2>
+    <ul>
+      <li>Shredding is <strong>irreversible</strong>. Shredded files and folders cannot be recovered — not from the Recycle Bin, not with recovery tools.</li>
+      <li>Double-check the path before typing <code class="inline">ok</code>, especially in folder mode, which shreds everything inside the folder.</li>
+      <li>Make a backup first if you are not 100% sure.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 / 11</li>
+      <li>PowerShell (already included in Windows)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>GitHub Repository</h2>
+    <p>Source code, downloads and updates live on GitHub:</p>
+    <a class="repo-btn" href="https://github.com/TheJSurfer/file-shredder">⭐ TheJSurfer/file-shredder on GitHub</a>
+  </section>
+
+  <footer>
+    <p>File Shredder · J and J Group · by <strong>Nahiyan Islam Joy</strong> · Provided for educational and personal use only. Use it responsibly — the developer is not responsible for any misuse or data loss.</p>
+  </footer>
+
+</div>
+<script>
+function copyCmd(btn){
+  navigator.clipboard.writeText(document.getElementById('irm-cmd').textContent.trim()).then(function(){
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
