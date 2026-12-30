@@ -4,6 +4,8 @@
 
 Shred files securely without installing shredder apps! A simple Windows PowerShell tool that permanently destroys files and folders with a 32-pass shredding routine.
 
+[![File Shredder](https://i.postimg.cc/QBCxwsh7/Messenger-creation-9620F874-A54A-46A1-9F46-A395003950FF.jpg)](https://postimg.cc/QBCxwsh7)
+
 🌐 **Website / full instructions:** https://thejsurfer.github.io/file-shredder/
 
 ---
